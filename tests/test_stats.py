@@ -37,3 +37,36 @@ def test_median_even_unsorted():
 def test_median_empty_raises():
     with pytest.raises(ValueError):
         stats.median([])
+
+
+def test_mode_single_mode():
+    assert stats.mode([1, 2, 2, 3]) == [2]
+
+
+def test_mode_tie_returns_all_modes_sorted():
+    assert stats.mode([1, 1, 2, 2, 3]) == [1, 2]
+
+
+def test_mode_tie_unsorted_input_still_ascending():
+    assert stats.mode([2, 3, 1, 2, 1]) == [1, 2]
+
+
+def test_mode_all_unique_returns_all_sorted():
+    assert stats.mode([3, 1, 2]) == [1, 2, 3]
+
+
+def test_mode_single_element():
+    assert stats.mode([5]) == [5]
+
+
+def test_mode_all_identical():
+    assert stats.mode([7, 7, 7]) == [7]
+
+
+def test_mode_floats():
+    assert stats.mode([1.5, 2.5, 1.5]) == [1.5]
+
+
+def test_mode_empty_raises():
+    with pytest.raises(ValueError):
+        stats.mode([])
