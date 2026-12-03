@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import stats
+from . import __version__, stats
 
 
 def build_parser():
@@ -17,6 +17,12 @@ def build_parser():
         choices=["mean", "median"],
         default="mean",
         help="statistic to compute (default: mean)",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"devmodel {__version__}",
+        help="show the version and exit",
     )
     return parser
 
