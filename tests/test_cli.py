@@ -55,6 +55,46 @@ def test_cli_median_unaffected():
     assert out.stdout.strip() == "2.0"
 
 
+def test_cli_mode():
+    out = subprocess.run(
+        [sys.executable, "-m", "devmodel", "--stat", "mode", "1", "2", "2", "3"],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0
+    assert out.stdout.strip() == "[2]"
+
+
+def test_cli_mode_tie():
+    out = subprocess.run(
+        [sys.executable, "-m", "devmodel", "--stat", "mode", "1", "1", "2", "2"],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0
+    assert out.stdout.strip() == "[1, 2]"
+
+
+def test_cli_mode_single_value():
+    out = subprocess.run(
+        [sys.executable, "-m", "devmodel", "--stat", "mode", "5"],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0
+    assert out.stdout.strip() == "[5]"
+
+
+def test_cli_mode_fractional_values():
+    out = subprocess.run(
+        [sys.executable, "-m", "devmodel", "--stat", "mode", "1.5", "1.5", "2"],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0
+    assert out.stdout.strip() == "[1.5]"
+
+
 def test_cli_missing_values_still_errors():
     out = subprocess.run(
         [sys.executable, "-m", "devmodel"],

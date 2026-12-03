@@ -14,7 +14,7 @@ def build_parser():
     parser.add_argument("values", nargs="*", type=float, help="numbers to summarize")
     parser.add_argument(
         "--stat",
-        choices=["mean", "median"],
+        choices=["mean", "median", "mode"],
         default="mean",
         help="statistic to compute (default: mean)",
     )
@@ -33,7 +33,12 @@ def main(argv=None):
     if not args.values:
         parser.error("at least one value is required")
     fn = getattr(stats, args.stat)
-    print(fn(args.values))
+    result = fn(args.values)
+    if args.stat == "mode":
+        # Values are parsed as floats; display integral modes as ints so
+        # `--stat mode 1 2 2 3` prints `[2]` rather than `[2.0]`.
+        result = [int(v) if v.is_integer() else v for v in result]
+    print(result)
     return 0
 
 
