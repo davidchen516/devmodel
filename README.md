@@ -1,9 +1,36 @@
 # devmodel
 
-Maintained with dsh-superagent: mention the agent GitHub account on an Issue to request work.
+A tiny Python statistics library, maintained as a **dsh-superagent** testbed:
+a Qwen4Max development agent works each Issue in its own session, and a Codex
+agent independently reviews every change before it is merged and the Issue is
+closed.
 
-## Using the agent
+## Library
 
-- Open an Issue (or comment on one) containing `@<agent-login> <request>`.
-- The agent acknowledges, works in its own session and directory, and answers with a pull request.
+```python
+from devmodel import stats
+
+stats.mean([1, 2, 3])      # 2.0
+stats.median([3, 1, 2])    # 2
+```
+
+## CLI
+
+```sh
+python3 -m devmodel --stat mean 1 2 3
+python3 -m devmodel --stat median 3 1 2
+```
+
+## Tests
+
+```sh
+python3 -m pytest
+```
+
+## Working with the agent
+
+- Open an Issue (or comment on one) containing `@davidchen516 <request>`.
 - Only allow-listed GitHub accounts can assign work to the agent.
+- The agent acknowledges, develops in its own worktree, requests an independent
+  Codex review of the latest commit, and — once Codex approves and all
+  acceptance checks pass — merges the PR and closes the Issue.
